@@ -3,9 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Set Database</title>
+
+    <meta name="description" content="">
+    <meta name="author" content="Braxton LaFleur">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo&family=Roboto&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="">
+
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/large.css">
+
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
+    <meta property="og:url" content="">
+
+    <script type="module" src="scripts/set-list.js"></script>
+
 </head>
 <body>
-    
+    <header>
+        <img src="images/lego-site-icon.webp" alt="Site Logo" width="24" height="24">
+        <span class="name">Lego Set Database</span>
+        <button id="ham-btn" class="hamburger" aria-label="Navigation Menu"></button>
+        <nav id="nav-bar" class="navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="current"><a href="set-list.html">Set List</a></li>
+            <li><a href="account.html">Submit a Set</a></li>
+        </ul>
+    </nav>
+    </header>
+    <main>
+        <h1>Set List</h1>
+        <section class="card-container" id="card-container"></section>
+
+        <dialog id="setModal" class="setModal"></dialog>
+
+        
+    </main>
+    <footer>
+        <div>
+            <p>
+                ©<span id="currentYear"></span> | Braxton LaFleur | Utah
+            </p>
+            <p id="lastModified"></p>
+        </div>
+    </footer>
 </body>
 </html>
