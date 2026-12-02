@@ -29,4 +29,4 @@ export async function getLegoSets() {
     return data;
 }
 
-getLegoSets();
+// getLegoSets();
