@@ -34,6 +34,69 @@
 
     /* MAIN */
 
+    dialog {
+        margin: auto;
+    }
+
+    dialog button {
+        top: 1.2rem;
+    }
+
+    dialog img {
+        width: 250px;
+        height: auto;
+        padding-bottom: 0rem;
+        margin-bottom: 0rem;
+        border: solid 2px #000;
+    }
+
+    .modal-details {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 0rem;
+        align-items: start;
+    }
+
+    .card-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .card {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        grid-template-areas: 
+        'name name'
+        'image year'
+        'image count';
+        width: 350px;
+        max-width: 450px;
+    }
+
+    .card h2 {
+        grid-area: name;
+    }
+
+    .card img {
+        width: 200px;
+        height: auto;
+        grid-area: image;
+        /* margin-bottom: 0.5rem; */
+    }
+
+    .year {
+        grid-area: year;
+        text-align: left;
+        margin-right: 0.25rem;
+    }
+
+    .count {
+        grid-area: count;
+        text-align: left;
+        margin-right: 0.25rem;
+    }
+
+
     /* FOOTER */
 
     /* footer {
@@ -49,7 +112,7 @@
         margin: 1rem;
     }
 
-    .vid-link a {
+    /* .vid-link a {
         margin-top: 2rem;
-    }
+    } */
 }

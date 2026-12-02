@@ -44,19 +44,20 @@ export default class cardCreation {
         this.data.results.forEach(set => {
         const card = document.createElement("div");
         card.classList.add("card");
-        this.container.innerHTML = "";
+        // this.container.innerHTML = "";
 
         card.addEventListener('click', () => {
             this.modal.innerHTML = '';
             this.modal.innerHTML = `
             <h2>${set.name}</h2>
-            <button id="closeModal">X</button>
+            <button type="button" id="closeModal">X</button>
             <div class="modal-details">
             <img src="${set.set_img_url}" alt="Box Art for ${set.name}" loading="lazy">
             <div>
             <p><strong>Set Number:</strong> ${set.set_num}</p>
             <p class='year'><strong>Year Released:</strong> ${set.year}</p>
             <p class='count'><strong>Piece Count:</strong> ${set.num_parts}</p>
+            <p class='more'><strong>More Info:</strong><a href="${set.set_url}" target="_blank" rel="noopener noreferrer"> View on Rebrickable</a></p>
             </div>
             </div>
             `;
@@ -78,6 +79,11 @@ export default class cardCreation {
 
         this.container.appendChild(card);
         });
+    }
+
+        // the purpose of the function below is so that I don't have to create a new cardCreation class everytime I want new data to show.
+    updateData(newData) {
+        this.data = newData;
     }
 
     // the commands for info are essentially results data.results.name, data.results.year, data.results.num_parts, data.results.set_num

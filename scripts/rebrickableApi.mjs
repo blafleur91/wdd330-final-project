@@ -2,10 +2,10 @@ const apiKey = "27b89663405fb0fddd0b8c6e0cd6ac9c";
 
 const apiUrl = "https://rebrickable.com/api/v3/lego/sets/";
 
-export async function getLegoSets() {
+export async function getLegoSets(url = apiUrl) {
     // Because I could not for the live of me figure out what I was supposed to do to call the api, I used chatgpt and this is the explanation given
     // fetch(apiUrl) is giving the address to the website for my website to make a request from. In this instance, it is the exact endpoint I need for my project
-    const response = await fetch(apiUrl, {
+    const response = await fetch(url, {
         // headers are things that provide additional information to the api about the request, in this instance, the authorization and the api key.
         headers: {
             "Authorization": `key ${apiKey}`
