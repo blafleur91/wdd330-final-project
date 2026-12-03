@@ -12,7 +12,7 @@ let cardCreator;
 
 async function init() {
     setData = await getLegoSets();
-    cardCreator = new cardCreation(setData, container, modal);
+    cardCreator = new cardCreation(setData.results, container, modal);
 
     updateButtons();
 

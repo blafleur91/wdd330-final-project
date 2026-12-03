@@ -18,7 +18,7 @@ export async function getLegoSets(url = apiUrl) {
 
     const data = await response.json();
 
-    console.log(data);
+    // console.log(data);
     // HUGE NOTE, the data variable can't be directly called for the information. It needs to be data.results to work for the for each loop.
     // ok, additional notes for later. Here is each thing that can be called and what they do. 
     // data.count gives you the total number of matching sets. 

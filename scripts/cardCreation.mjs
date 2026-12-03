@@ -41,7 +41,7 @@ export default class cardCreation {
     }
 
     renderCards() {
-        this.data.results.forEach(set => {
+        this.data.forEach(set => {
         const card = document.createElement("div");
         card.classList.add("card");
         // this.container.innerHTML = "";
