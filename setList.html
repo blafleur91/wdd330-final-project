@@ -20,7 +20,7 @@
     <meta property="og:title" content="">
     <meta property="og:description" content="">
     <meta property="og:image" content="">
-    <meta property="og:url" content="">
+    <meta property="og:url" content="https://blafleur91.github.io/wdd330-final-project/setList.html">
 
     <script type="module" src="scripts/setList.js"></script>
 
@@ -34,12 +34,20 @@
         <ul>
             <li><a href="index.html">Home</a></li>
             <li class="current"><a href="setList.html">Set List</a></li>
-            <li><a href="account.html">Submit a Set</a></li>
+            <li><a href="account.html">Create Account</a></li>
         </ul>
     </nav>
     </header>
     <main>
         <h1>Set List</h1>
+
+        <div class="theme-filter">
+            <label for="theme-select">Choose a LEGO Theme:</label>
+            <select name="theme-select" id="theme-select">
+                <option value="all">All Themes</option>
+            </select>
+        </div>
+
         <section class="card-container" id="card-container"></section>
         <div class="page-buttons">
             <button id="prev">Previous Page</button>

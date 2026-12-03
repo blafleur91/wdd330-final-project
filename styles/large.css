@@ -34,6 +34,21 @@
 
     /* MAIN */
 
+    .home-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home-container p {
+        max-width: 500px;
+        margin-left: 2rem;
+        /* font-size: 1.5rem; */
+    }
+
+    .home-p {
+        font-size: 1.5rem;
+    }
+
     dialog {
         margin: auto;
     }

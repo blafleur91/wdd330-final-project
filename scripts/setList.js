@@ -23,6 +23,7 @@ async function init() {
 
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
+// const select = document.getElementById("theme-select");
 
 function updateButtons() {
     prev.disabled = !setData.previous;
@@ -48,5 +49,18 @@ async function changePage(url) {
         cardCreator.renderCards();
     }
 }
+
+// async function renderThemes() {
+//     const themeUrl = "https://rebrickable.come/api/v3/lego/themes/?page_size=1000";
+        
+//     const themes = await getLegoSets(themeUrl)
+//     console.log(themes)
+
+//     // themes.results.forEach(theme => {
+//     //     const opt = document.createElement("option");
+        
+        
+//     // });
+// } renderThemes();
 
 init();

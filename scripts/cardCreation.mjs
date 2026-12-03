@@ -32,6 +32,8 @@
 // ​
 // year: 2022
 
+import { getLegoSets } from "./rebrickableApi.mjs";
+
 
 export default class cardCreation {
     constructor(data, container, modal) {
@@ -76,7 +78,14 @@ export default class cardCreation {
         <p class='year'><strong>Year Released:</strong> ${set.year}</p>
         <p class='count'><strong>Piece Count:</strong> ${set.num_parts}</p>
         `;
-
+        if (!set.set_img_url) {
+            card.innerHTML = `
+        <h2>${set.name}</h2>
+        <p>There is no Image available.</p>
+        <p class='year'><strong>Year Released:</strong> ${set.year}</p>
+        <p class='count'><strong>Piece Count:</strong> ${set.num_parts}</p>
+        `;
+        }
         this.container.appendChild(card);
         });
     }
