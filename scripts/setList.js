@@ -7,6 +7,7 @@ utilities.init();
 
 const container = document.getElementById("card-container");
 const modal = document.getElementById("setModal");
+const apiUrl = "https://rebrickable.com/api/v3/lego/sets/";
 let setData;
 let cardCreator;
 
@@ -23,7 +24,7 @@ async function init() {
 
 const prev = document.getElementById("prev");
 const next = document.getElementById("next");
-// const select = document.getElementById("theme-select");
+const select = document.getElementById("theme-select");
 
 function updateButtons() {
     prev.disabled = !setData.previous;
@@ -38,10 +39,14 @@ prev.addEventListener("click", () => {
     changePage(setData.previous);
 });
 
+select.addEventListener("change", () => {
+    changeTheme(select.value);
+});
+
 async function changePage(url) {
     if (url) {
         setData = await getLegoSets(url);
-        cardCreator.updateData(setData);
+        cardCreator.updateData(setData.results);
 
         updateButtons();
 
@@ -50,17 +55,34 @@ async function changePage(url) {
     }
 }
 
-// async function renderThemes() {
-//     const themeUrl = "https://rebrickable.come/api/v3/lego/themes/?page_size=1000";
-        
-//     const themes = await getLegoSets(themeUrl)
-//     console.log(themes)
+async function changeTheme(themeId) {
+    if (themeId === "all") {
+        setData = await getLegoSets();
+    } else {
+        const themeUrl = `${apiUrl}?theme_id=${themeId}`;
+        setData = await getLegoSets(themeUrl);
+    }
 
-//     // themes.results.forEach(theme => {
-//     //     const opt = document.createElement("option");
+    cardCreator.updateData(setData.results);
+    container.innerHTML = "";
+    updateButtons();
+    cardCreator.renderCards();
+}
+
+async function renderThemes() {
+    const themeUrl = "https://rebrickable.com/api/v3/lego/themes/?page_size=1000";
         
-        
-//     // });
-// } renderThemes();
+    const themes = await getLegoSets(themeUrl)
+    // console.log(themes)
+
+    themes.results.sort((a, b) => a.name.localeCompare(b.name))
+
+    themes.results.forEach(theme => {
+        const opt = document.createElement("option");
+        opt.value = theme.id;
+        opt.textContent = theme.name; 
+        select.appendChild(opt);       
+    });
+} renderThemes();
 
 init();

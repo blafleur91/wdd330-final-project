@@ -49,29 +49,6 @@
         font-size: 1.5rem;
     }
 
-    dialog {
-        margin: auto;
-    }
-
-    dialog button {
-        top: 1.2rem;
-    }
-
-    dialog img {
-        width: 250px;
-        height: auto;
-        padding-bottom: 0rem;
-        margin-bottom: 0rem;
-        border: solid 2px #000;
-    }
-
-    .modal-details {
-        display: grid;
-        grid-template-columns: 300px 1fr;
-        gap: 0rem;
-        align-items: start;
-    }
-
     .card-container {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -109,6 +86,36 @@
         grid-area: count;
         text-align: left;
         margin-right: 0.25rem;
+    }
+
+    .submit {
+        justify-self: center;
+        width: 60%;
+    }
+
+    /* MODAL */
+
+    dialog {
+        margin: auto;
+    }
+
+    dialog button {
+        top: 1.2rem;
+    }
+
+    dialog img {
+        width: 250px;
+        height: auto;
+        padding-bottom: 0rem;
+        margin-bottom: 0rem;
+        border: solid 2px #000;
+    }
+
+    .modal-details {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 0rem;
+        align-items: start;
     }
 
 
