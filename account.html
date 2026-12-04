@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account</title>
+    <title>Account Creation</title>
 
     <meta name="description" content="">
     <meta name="author" content="Braxton LaFleur">
@@ -17,12 +17,12 @@
     <link rel="stylesheet" href="styles/small.css">
     <link rel="stylesheet" href="styles/large.css">
 
-    <meta property="og:title" content="">
+    <meta property="og:title" content="Account Creation">
     <meta property="og:description" content="">
     <meta property="og:image" content="images/lego-site-icon.webp">
     <meta property="og:url" content="https://blafleur91.github.io/wdd330-final-project/account.html">
 
-    <script type="module" src="scripts/"></script>
+    <script type="module" src="scripts/account.js"></script>
 
 </head>
 <body>
@@ -38,5 +38,20 @@
         </ul>
     </nav>
     </header>
+    <main>
+        <form action="thankyou.html" class="submit" id="account-form">
+            <label for="uName">Username:<input type="text" name="uName" id="uName" required></label>
+            <label for="uEmail">Email:<input type="email" name="uEmail" id="uEmail" required></label>
+            <label for="password">Password:<input type="text" name="password" id="password" required></label>
+            <label for="cPassword">Verify Password:<input type="text" name="cPassword" id="cPassword" required></label>
+            <button type="submit">Create Account Now</button>
+        </form>
+    </main>
+    <footer>
+            <p>
+                ©<span id="currentYear"></span> | Braxton LaFleur | Utah
+            </p>
+            <p id="lastModified"></p>
+    </footer>
 </body>
 </html>
