@@ -53,7 +53,7 @@ export default class cardCreation {
             this.modal.innerHTML = '';
             this.modal.innerHTML = `
             <h2>${set.name}</h2>
-            <button type="button" id="closeModal">X</button>
+            <button type="button" id="closeModal" class="modal-button">X</button>
             <div class="modal-details">
             <img src="${set.set_img_url}" alt="Box Art for ${set.name}" loading="lazy">
             <div>

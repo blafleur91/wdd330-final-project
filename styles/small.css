@@ -232,6 +232,15 @@ h1 {
 
 /* MODAL */
 
+.modal-button {
+    transition: transform 0.2s ease-in-out;
+}
+
+.modal-button:hover {
+    cursor: pointer;
+    transform: scale(1.15);
+}
+
 .setModal {
     position: fixed;
     top: 50%;
