@@ -99,6 +99,17 @@ header .name {
 
 /* MAIN */
 
+.theme-filter {
+    margin: 1rem;
+    font-weight: 800;
+}
+
+.theme-select {
+    width: 80%;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
 h1 {
     text-align: center;
 }
