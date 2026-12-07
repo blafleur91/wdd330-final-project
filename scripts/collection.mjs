@@ -1,7 +1,14 @@
 
 
 
-// classes functionality: this class takes the user email from their account in localStorage,
+// classes functionality: this class takes the user email from their account in localStorage, makes a key
+// and makes it usable throughout the class. That storage key is then used as the key for the array of sets stored.
+// it then has functions inside of it that can then be accessed whenever an instance of the class is made.
+// The first function pulls the localstorage array and gives it to whatever called it.
+// the second function checks if the localstorage array has marked a set as collected and returns either true or false.
+// the third function either adds a set to the localStorage array or removes it, and then returns a boolean via comparing
+// the setIndex variable to negative one. basically, it allows the calling function to know if the set exists or not.
+
 export default class collection {
 
     // this is the constructor, it uses the user email to make the key that localStorage will be using.
