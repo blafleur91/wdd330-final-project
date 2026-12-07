@@ -23,7 +23,7 @@ for (let i = randomSets.length - 1; i > 0; i--) {
     [randomSets[i], randomSets[j]] = [randomSets[j], randomSets[i]];
 }
 
-const shuffledData = randomSets.slice(0, 4);
+const shuffledData = randomSets.slice(0, 3);
 
 const cardCreator = new cardCreation(shuffledData, container, modal);
 cardCreator.renderCards();
