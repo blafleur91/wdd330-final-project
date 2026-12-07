@@ -36,10 +36,11 @@
 
 
 export default class cardCreation {
-    constructor(data, container, modal) {
+    constructor(data, container, modal, collection) {
         this.data = data;
         this.container = container;
         this.modal = modal;
+        this.collection = collection;
     }
 
     renderCards() {
@@ -80,11 +81,23 @@ export default class cardCreation {
         `;
         if (!set.set_img_url) {
             card.innerHTML = `
-        <h2>${set.name}</h2>
-        <p>There is no Image available.</p>
-        <p class='year'><strong>Year Released:</strong> ${set.year}</p>
-        <p class='count'><strong>Piece Count:</strong> ${set.num_parts}</p>
-        `;
+            <h2>${set.name}</h2>
+            <p>There is no Image available.</p>
+            <p class='year'><strong>Year Released:</strong> ${set.year}</p>
+            <p class='count'><strong>Piece Count:</strong> ${set.num_parts}</p>
+            `;
+        }
+        if (this.collection) {
+           const input = document.createElement("input");
+           input.type = "checkbox";
+           input.checked = this.collection.hasSet(set.set_num);
+           input.addEventListener("click", (e) => {
+            e.stopPropagation();
+           });
+           input.addEventListener("change", () => {
+            this.collection.toggleSet(set);
+           });
+           card.appendChild(input);     
         }
         this.container.appendChild(card);
         });

@@ -1,3 +1,8 @@
+* {
+    font-family: "Roboto", sans-serif;
+}
+
+
 /* HEADER */
 header {
     display: grid;
@@ -140,6 +145,8 @@ h1 {
     width: 200px;
     /* padding-left: 1rem; */
     transition: transform 0.5s ease;
+    position: relative;
+    padding-bottom: 1.5rem;
 }
 
 .card:hover {
@@ -160,6 +167,17 @@ h1 {
 .card h2 {
     border-bottom: dotted 2px #000;
     margin: 0.25rem;
+}
+
+.card input[type="checkbox"] {
+    transform: scale(1.5);
+    position: absolute;
+    bottom: 0.8rem;
+    right: 0.8rem;
+}
+
+.card input:hover {
+    cursor: pointer;
 }
 
 /* FORM */

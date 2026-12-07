@@ -1,6 +1,7 @@
 import utils from "./utils.mjs";
 import { getLegoSets } from "./rebrickableApi.mjs";
 import cardCreation from "./cardCreation.mjs";
+import collection from "./collection.mjs";
 
 const utilities = new utils();
 utilities.init();
@@ -10,10 +11,11 @@ const modal = document.getElementById("setModal");
 const apiUrl = "https://rebrickable.com/api/v3/lego/sets/";
 let setData;
 let cardCreator;
+let collect = null;
 
 async function init() {
     setData = await getLegoSets();
-    cardCreator = new cardCreation(setData.results, container, modal);
+    cardCreator = new cardCreation(setData.results, container, modal, collect);
 
     updateButtons();
 
@@ -58,6 +60,17 @@ async function changePage(url) {
 async function changeTheme(themeId) {
     if (themeId === "all") {
         setData = await getLegoSets();
+    }
+    // below is the functionality that makes the users collection populate the setList page.
+    else if (themeId === "mine") {
+        // this turns the setData, which is what stores the information to populate cards, into a blank/empty array
+        setData = {};
+        // this makes the results, so the array used to make the cards, get populated by the information stored in the users local storage.
+        setData.results = collect.getCollection();
+        // below turns of the pagination functionality as they do not need to exist in this instance.
+        setData.next = null;
+        setData.previous = null;
+
     } else {
         const themeUrl = `${apiUrl}?theme_id=${themeId}`;
         setData = await getLegoSets(themeUrl);
@@ -83,6 +96,22 @@ async function renderThemes() {
         opt.textContent = theme.name; 
         select.appendChild(opt);       
     });
-} renderThemes();
+} 
+
+function hasAccount() {
+    const savedAccount = localStorage.getItem("account");
+
+    if (savedAccount !== null) {
+        const account = JSON.parse(savedAccount);
+
+        document.getElementById("collection").hidden = false;
+        collect = new collection(account.email);
+    } else {
+        document.getElementById("collection").hidden = true;
+    }
+}
+
+renderThemes();
+hasAccount();
 
 init();
