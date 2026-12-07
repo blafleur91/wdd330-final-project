@@ -20,7 +20,7 @@ let randomSets = [...data.results];
 for (let i = randomSets.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
 
-    [randomSets[i], randomSets[j] = randomSets[j], randomSets[i]];
+    [randomSets[i], randomSets[j]] = [randomSets[j], randomSets[i]];
 }
 
 const shuffledData = randomSets.slice(0, 4);
