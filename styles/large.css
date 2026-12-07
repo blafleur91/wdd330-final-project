@@ -63,6 +63,7 @@
         'image count';
         width: 350px;
         max-width: 450px;
+        padding-right: 0.5rem;
     }
 
     .card h2 {
